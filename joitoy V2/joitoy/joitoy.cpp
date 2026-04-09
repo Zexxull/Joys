@@ -1,4 +1,3 @@
-﻿// main.cpp - Учёт игрушек с персональными базами данных
 #include <iostream>
 #include <conio.h>
 #include <fstream>
@@ -6,15 +5,11 @@
 #include <vector>
 #include <windows.h>
 #include "joitoy.h"
-#include <limits>
-
 using namespace std;
 
 Toy* firstitem = nullptr;     // Указатель на первый элемент связного списка игрушек
 int nextId = 1;               // Счётчик для генерации уникальных ID новых игрушек
 string currentUser = "";      // Логин текущего авторизованного пользователя
-
-//ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
 
 string GetUserDBFile(const string& login) {
 
@@ -71,9 +66,7 @@ bool RegisterUser(const string& login, const string& password) {
     file << login << "|" << password << "\n";
     return file.good();
 }
-
 //МЕНЮ АВТОРИЗАЦИИ 
-
 bool REGISTER() {
     SetConsoleOutputCP(1251);
     system("cls");
@@ -204,9 +197,7 @@ bool LOGIN_IN() {
         return false;
     }
 }
-
 //ФУНКЦИИ УПРАВЛЕНИЯ ИГРУШКАМИ
-
 void AddData() {
     SetConsoleOutputCP(1251);
     system("cls");
@@ -233,7 +224,6 @@ void AddData() {
         delete toy;
         return;
     }
-
     SetTextColor(crt::COLOR_MAGENTA);
     cout << "\nКатегория:" << endl;
     ResetColor();
@@ -258,7 +248,6 @@ void AddData() {
         _getch();
         break;
     }
-
     SetTextColor(crt::COLOR_MAGENTA);
     cout << "Цена: ";
     ResetColor();
@@ -553,7 +542,6 @@ void DeleteData() {
     }
     _getch();
 }
-
 bool SaveData() {
     string filename = GetCurrentDBFile();
     ofstream file(filename);
@@ -576,16 +564,11 @@ bool SaveData() {
 bool LoadData() {
     string filename = GetCurrentDBFile();
     ifstream file(filename);
-
-    // Если файл не существует — это нормально для нового пользователя
     if (!file.is_open()) {
-        // Создаём пустой список для нового пользователя
         firstitem = nullptr;
         nextId = 1;
         return true;
     }
-
-    // Очистка текущего списка
     while (firstitem) {
         Toy* temp = firstitem;
         firstitem = firstitem->next;
@@ -731,8 +714,6 @@ int main() {
     setlocale(LC_ALL, "Russian");
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
-
-   // Авторизация
     if (!LOGIN_IN()) {
         cout << "\nПрограмма завершена.\n";
         _getch();
@@ -752,4 +733,3 @@ int main() {
     _getch();
     return 0;
 }
-
