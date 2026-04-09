@@ -259,33 +259,10 @@ void AddData() {
         break;
     }
 
-    while (true) {
-        SetTextColor(crt::COLOR_MAGENTA);
-        cout << "Цена: ";
-        ResetColor();
-
-        // Пытаемся считать число
-        if (cin >> toy->price) {
-            // Проверка на максимальное значение (замените 1000000 на ваш лимит)
-            if (toy->price > 1000000) {
-                cout << "\nОшибка: Цена слишком большая (макс. 1 000 000)!\n";
-                continue; // Просим ввести заново
-            }
-
-            // Проверка на отрицательное число (опционально)
-            if (toy->price < 0) {
-                cout << "\nОшибка: Цена не может быть отрицательной!\n";
-                continue;
-            }
-
-            break; // Всё хорошо, выходим из цикла
-        }
-        else {
-            // Сюда попадаем, если введены буквы или символы
-            cout << "\nОшибка: введите цену цифрами!\n";
-            cin.clear(); // Сбрасываем состояние ошибки
-        }
-    }
+    SetTextColor(crt::COLOR_MAGENTA);
+    cout << "Цена: ";
+    ResetColor();
+    cin >> toy->price;
 
     SetTextColor(crt::COLOR_MAGENTA);
     cout << "Количество: ";
